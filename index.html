@@ -6,7 +6,7 @@
 <meta name="description" content="Jindagi Ek Shuruaat - A step towards dignity, care, and positive change. NGO based in Nautanwa, Maharajganj, UP."/>
 <title>Jindagi Ek Shuruaat — Serving Humanity, One Step at a Time</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -1331,8 +1331,15 @@ if (heroBg) heroBg.style.backgroundImage = `url("${HERO}")`;
 if (navLogo) navLogo.src = LOGO;
 
 // EMAILJS INIT — keep the public key configured in EmailJS
-if (window.emailjs) {
-  emailjs.init('tiR6e4_GR2DRbi6hA');
+const EMAILJS_PUBLIC_KEY = 'tiR6e4_GR2DRbi6hA';
+let emailJSReady = false;
+if (window.emailjs && typeof window.emailjs.init === 'function') {
+  try {
+    window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    emailJSReady = true;
+  } catch (initError) {
+    console.error('EmailJS initialization failed:', initError);
+  }
 }
 
 // QR CODE — robust inline generator
@@ -1414,20 +1421,36 @@ document.getElementById('donateDynBtn').addEventListener('click',function(){
   }
 });
 
-// HELPERS
+// EMAIL FORM HELPERS
 function setLoad(btn,sid,tid,on){
-  btn.disabled=on;
-  document.getElementById(sid).style.display=on?'block':'none';
-  document.getElementById(tid).textContent=on?'Sending...':(tid==='vbt'?'Submit Application':'Send Message');
+  if(btn) btn.disabled=on;
+  const spinner=document.getElementById(sid);
+  const label=document.getElementById(tid);
+  if(spinner) spinner.style.display=on?'block':'none';
+  if(label) label.textContent=on?'Sending...':(tid==='vbt'?'Submit Application':'Send Message');
 }
 function showMsg(id,type,text){
-  const el=document.getElementById(id);el.className='form-msg '+type;el.style.display='block';el.textContent=text;
-  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.className='form-msg '+type;
+  el.style.display='block';
+  el.textContent=text;
 }
 function validate(val,type){
+  val=(val||'').trim();
   if(type==='email') return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val);
   if(type==='phone') return val.replace(/\D/g,'').length>=10;
-  return val.trim().length>0;
+  return val.length>0;
+}
+function emailJSErrorMessage(error){
+  console.error('EmailJS send failed:', error);
+  if (!navigator.onLine) return 'Internet connection nahi hai. Please reconnect karke try karein.';
+  const status = error && error.status ? String(error.status) : '';
+  const detail = error && (error.text || error.message)
+    ? String(error.text || error.message)
+    : 'No error detail returned by EmailJS.';
+  return 'EmailJS error' + (status ? ' (' + status + ')' : '') + ': ' + detail.slice(0, 220) +
+    ' — Please share this exact error with the website administrator.';
 }
 
 // VOLUNTEER FORM
@@ -1439,77 +1462,62 @@ function doVolunteer(btn){
   const ar=document.getElementById('var').value;
   const ab=document.getElementById('about').value.trim();
   const fullName=[fn,ln].filter(Boolean).join(' ');
-  const msg=document.getElementById('vmsg');
-  msg.style.display='none';
-
+  showMsg('vmsg','', '');
   if(!fn){showMsg('vmsg','err','Please enter your first name.');document.getElementById('first_name').focus();return;}
   if(!validate(em,'email')){showMsg('vmsg','err','Please enter a valid email address.');document.getElementById('email').focus();return;}
   if(!validate(ph,'phone')){showMsg('vmsg','err','Please enter a valid 10-digit phone number.');document.getElementById('phone').focus();return;}
-
-  // If EmailJS is unavailable, open a pre-filled email instead of silently failing.
-  const subject='Volunteer Application - '+fullName;
-  const body='Volunteer Application\n\nName: '+fullName+'\nEmail: '+em+'\nPhone: '+ph+'\nArea of Interest: '+ar+'\nAbout: '+(ab||'Not provided');
-  if(!window.emailjs || typeof emailjs.send!=='function'){
-    window.location.href='mailto:jindagiekshuruaat@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    showMsg('vmsg','err','Your email app has been opened with the application. Please press Send there.');
+  if(!window.emailjs || !emailJSReady || typeof window.emailjs.send!=='function'){
+    showMsg('vmsg','err','Email service load nahi hui. Page refresh karein; agar issue rahe to browser internet/CDN access check karein.');
     return;
   }
-
   setLoad(btn,'vsp','vbt',true);
-  const templateParams={
+  const params={
     name:fullName, from_name:fullName, user_name:fullName,
     email:em, reply_to:em, user_email:em,
     phone:ph, phone_number:ph,
-    subject:subject,
-    message:'Area of Interest: '+ar+'\n\nAbout: '+(ab||'Not provided'),
-    area_of_interest:ar,
-    about:ab||'Not provided'
+    subject:'Volunteer Application - '+fullName,
+    message:'Volunteer Application\n\nName: '+fullName+'\nEmail: '+em+'\nPhone: '+ph+'\nArea of Interest: '+ar+'\nAbout: '+(ab||'Not provided'),
+    area_of_interest:ar, about:ab||'Not provided'
   };
-
-  emailjs.send('service_ytjkwyk','template_pn6jgeo',templateParams)
-    .then(()=>{
-      setLoad(btn,'vsp','vbt',false);
+  window.emailjs.send('service_ytjkwyk','template_pn6jgeo',params)
+    .then(function(){
       showMsg('vmsg','ok','Thank you! Your volunteer application has been sent successfully. We will contact you soon.');
       ['first_name','last_name','email','phone','about'].forEach(id=>document.getElementById(id).value='');
       document.getElementById('var').selectedIndex=0;
     })
-    .catch((error)=>{
-      setLoad(btn,'vsp','vbt',false);
-      console.error('Volunteer application EmailJS error:',error);
-      showMsg('vmsg','err','We could not send your application right now. Please email jindagiekshuruaat@gmail.com or try again later.');
-    });
+    .catch(function(error){showMsg('vmsg','err',emailJSErrorMessage(error));})
+    .finally(function(){setLoad(btn,'vsp','vbt',false);});
 }
+
 // CONTACT FORM
 function doContact(btn){
   const n=document.getElementById('cn').value.trim();
   const e=document.getElementById('ce').value.trim();
   const p=document.getElementById('cph').value.trim();
   const m=document.getElementById('cm').value.trim();
-  document.getElementById('cmsg').style.display='none';
-  if(!n){showMsg('cmsg','err','Please enter your name.');return;}
-  if(!validate(e,'email')){showMsg('cmsg','err','Please enter a valid email address.');return;}
-  if(!m){showMsg('cmsg','err','Please enter your message.');return;}
+  showMsg('cmsg','', '');
+  if(!n){showMsg('cmsg','err','Please enter your name.');document.getElementById('cn').focus();return;}
+  if(!validate(e,'email')){showMsg('cmsg','err','Please enter a valid email address.');document.getElementById('ce').focus();return;}
+  if(!m){showMsg('cmsg','err','Please enter your message.');document.getElementById('cm').focus();return;}
+  if(!window.emailjs || !emailJSReady || typeof window.emailjs.send!=='function'){
+    showMsg('cmsg','err','Email service load nahi hui. Page refresh karein; agar issue rahe to browser internet/CDN access check karein.');
+    return;
+  }
   setLoad(btn,'csp','cbt',true);
-  emailjs.send('service_ytjkwyk','template_qf3069h',{
-    name:n,
-    from_name:n,
-    user_name:n,
-    email:e,
-    reply_to:e,
-    user_email:e,
-    phone:p||'Not provided',
-    phone_number:p||'Not provided',
+  const params={
+    name:n, from_name:n, user_name:n,
+    email:e, reply_to:e, user_email:e,
+    phone:p||'Not provided', phone_number:p||'Not provided',
     subject:'Website Message - '+n,
     message:m
-  }).then(()=>{
-    setLoad(btn,'csp','cbt',false);
-    alert('Message Sent Successfully');
-    showMsg('cmsg','ok','Message sent successfully! We will get back to you soon.');
-    ['cn','ce','cph','cm'].forEach(id=>document.getElementById(id).value='');
-  },(e)=>{
-    setLoad(btn,'csp','cbt',false);
-    showMsg('cmsg','err','Could not send. Please email us directly at jindagiekshuruaat@gmail.com');
-  });
+  };
+  window.emailjs.send('service_ytjkwyk','template_qf3069h',params)
+    .then(function(){
+      showMsg('cmsg','ok','Message sent successfully! We will get back to you soon.');
+      ['cn','ce','cph','cm'].forEach(id=>document.getElementById(id).value='');
+    })
+    .catch(function(error){showMsg('cmsg','err',emailJSErrorMessage(error));})
+    .finally(function(){setLoad(btn,'csp','cbt',false);});
 }
 
 // MODALS
