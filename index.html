@@ -1538,3 +1538,31 @@ function closeMob(){document.getElementById('mobMenu').classList.remove('open');
 
 // SCROLL TOP
 window.addEventLis
+<style>
+/* TEAM MEMBERS PHOTO ZOOM FIX */
+
+#team .tc-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: hidden !important;
+}
+
+#team .tc-photo img {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+}
+
+#team .tc {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+</style>
