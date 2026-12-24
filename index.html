@@ -934,75 +934,144 @@ const UPCOMING_CAMPAIGN = {
   <p class="sec-desc">
     Six passionate individuals united by one purpose — to serve, care, and create lasting change.
   </p>
+
   <div class="team-grid">
+
     <!-- 1. Ashutosh -->
     <div class="tc">
       <img class="tc-avatar"
            src="images/members/ashutosh.jpeg"
-           alt="Ashutosh Singh Rajpoot"
-           style="object-fit:cover;">
+           alt="Ashutosh Singh Rajpoot">
       <div class="tc-body">
         <h3>Ashutosh Singh Rajpoot</h3>
         <p>A vision-driven individual who believes change starts with small actions. Leading with purpose, passion, and responsibility.</p>
       </div>
     </div>
+
     <!-- 2. Shashank -->
     <div class="tc">
       <img class="tc-avatar"
            src="images/members/shashank.jpeg"
-           alt="Shashank Shukla"
-           style="object-fit:cover;">
+           alt="Shashank Shukla">
       <div class="tc-body">
         <h3>Shashank Shukla</h3>
         <p>Calm, focused, and always ready to step up. Handles responsibilities with maturity and dedication.</p>
       </div>
     </div>
+
     <!-- 3. Abhishek -->
     <div class="tc">
       <img class="tc-avatar"
            src="images/members/abhishek.jpeg"
-           alt="Abhishek Singh"
-           style="object-fit:cover;">
+           alt="Abhishek Singh">
       <div class="tc-body">
         <h3>Abhishek Singh</h3>
         <p>Full of energy and always ready for action. Brings positivity and motivation to every task.</p>
       </div>
     </div>
+
     <!-- 4. Akash -->
     <div class="tc">
       <img class="tc-avatar"
            src="images/members/akash.jpeg"
-           alt="Akash Jaiswal"
-           style="object-fit:cover;">
+           alt="Akash Jaiswal">
       <div class="tc-body">
         <h3>Akash Jaiswal</h3>
         <p>Creative mindset with a problem-solving attitude. Always comes up with fresh ideas and solutions.</p>
       </div>
     </div>
+
     <!-- 5. Priyanshu -->
     <div class="tc">
       <img class="tc-avatar"
            src="images/members/priyanshu.jpeg"
-           alt="Priyanshu Jaiswal"
-           style="object-fit:cover;">
+           alt="Priyanshu Jaiswal">
       <div class="tc-body">
         <h3>Priyanshu Jaiswal</h3>
         <p>Disciplined and goal-oriented personality. Believes in consistency over shortcuts.</p>
       </div>
     </div>
+
     <!-- 6. Hariom -->
     <div class="tc">
       <img class="tc-avatar"
            src="images/members/hariom.jpeg"
-           alt="Hariom Jaiswal"
-           style="object-fit:cover;">
+           alt="Hariom Jaiswal">
       <div class="tc-body">
         <h3>Hariom Jaiswal</h3>
         <p>Friendly, supportive, and easy to connect with. Creates a positive environment within the team.</p>
       </div>
     </div>
+
   </div>
 </section>
+
+<style>
+/* RESPONSIVE TEAM SECTION */
+#team {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#team .team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#team .tc {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#team .tc-avatar {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  box-sizing: border-box;
+}
+
+#team .tc-body {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+#team .tc-body h3 {
+  overflow-wrap: break-word;
+}
+
+/* TABLET */
+@media screen and (max-width: 768px) {
+  #team .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* MOBILE */
+@media screen and (max-width: 480px) {
+  #team .team-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #team .tc-avatar {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+</style>
   
 <!-- GALLERY -->
 <section id="gallery">
