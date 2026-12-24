@@ -1332,7 +1332,7 @@ if (navLogo) navLogo.src = LOGO;
 
 // EMAILJS INIT — keep the public key configured in EmailJS
 if (window.emailjs) {
-  emailjs.init('8deNyWC-4slg-2NtG');
+  emailjs.init('tiR6e4_GR2DRbi6hA');
 }
 
 // QR CODE — robust inline generator
@@ -1466,7 +1466,7 @@ function doVolunteer(btn){
     about:ab||'Not provided'
   };
 
-  emailjs.send('service_xnsoafp','template_ulewk9a',templateParams)
+  emailjs.send('service_ytjkwyk','template_pn6jgeo',templateParams)
     .then(()=>{
       setLoad(btn,'vsp','vbt',false);
       showMsg('vmsg','ok','Thank you! Your volunteer application has been sent successfully. We will contact you soon.');
@@ -1490,10 +1490,16 @@ function doContact(btn){
   if(!validate(e,'email')){showMsg('cmsg','err','Please enter a valid email address.');return;}
   if(!m){showMsg('cmsg','err','Please enter your message.');return;}
   setLoad(btn,'csp','cbt',true);
-  emailjs.send('service_xnsoafp','template_ulewk9a',{
+  emailjs.send('service_ytjkwyk','template_qf3069h',{
     name:n,
+    from_name:n,
+    user_name:n,
     email:e,
+    reply_to:e,
+    user_email:e,
     phone:p||'Not provided',
+    phone_number:p||'Not provided',
+    subject:'Website Message - '+n,
     message:m
   }).then(()=>{
     setLoad(btn,'csp','cbt',false);
