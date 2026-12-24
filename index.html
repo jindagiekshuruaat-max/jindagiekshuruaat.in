@@ -196,9 +196,10 @@ section{padding:88px 60px}
 
 /* GALLERY */
 #gallery{background:#fff}
-.gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:230px;gap:16px;margin-top:42px}
-.gi{overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg);width:100%;height:100%;min-width:0;min-height:230px}
-.gi{grid-column:auto !important;grid-row:auto !important;min-width:0;min-height:230px;width:100%;height:100%}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px;gap:12px;margin-top:42px}
+.gi{overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg)}
+.gi:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gi:nth-child(5){grid-column:span 2}
 .gi-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
 .gi-lbl{position:absolute;bottom:0;left:0;right:0;background:var(--orange);color:#fff;padding:10px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;transform:translateY(100%);transition:transform .25s;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
 .gi:hover .gi-lbl{transform:translateY(0)}
@@ -330,12 +331,14 @@ footer{background:#0a0a0a}
 /* poster */
 .uc-poster{position:relative;min-height:460px;overflow:hidden;background:linear-gradient(135deg,var(--dark2),var(--dark))}
 .uc-poster::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,.6),transparent 45%),linear-gradient(to right,transparent 60%,rgba(15,23,42,.55));pointer-events:none;z-index:1}
-.uc-img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;transition:transform .9s ease}
+.uc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
 .uc-card:hover .uc-img{transform:scale(1.05)}
 .uc-badge{position:absolute;top:20px;left:24px;z-index:2;background:var(--orange);color:#fff;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 15px;border-radius:30px;box-shadow:0 6px 16px rgba(232,130,26,.4)}
-.uc-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;background:radial-gradient(circle at 30% 25%,rgba(232,130,26,.28),transparent 55%),radial-gradient(circle at 75% 80%,rgba(43,108,176,.22),transparent 55%),linear-gradient(135deg,var(--dark2),var(--dark))}
-.uc-placeholder::before{content:'';position:absolute;inset:18px;border:1px dashed rgba(255,255,255,.22);border-radius:14px}
-.uc-ph-txt{position:relative;z-index:1;max-width:320px;font-size:13px;font-weight:700;letter-spacing:.14em;line-height:1.8;text-transform:uppercase;color:rgba(255,255,255,.68)}
+.uc-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 30% 25%,rgba(232,130,26,.28),transparent 55%),radial-gradient(circle at 75% 80%,rgba(43,108,176,.22),transparent 55%),linear-gradient(135deg,var(--dark2),var(--dark))}
+.uc-placeholder::before{content:'';position:absolute;inset:18px;border:1px dashed rgba(255,255,255,.14);border-radius:14px}
+.uc-ph-logo{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--orange);background:#fff;box-shadow:0 0 0 8px rgba(232,130,26,.14),0 14px 34px rgba(0,0,0,.35);transition:transform .5s ease}
+.uc-card:hover .uc-ph-logo{transform:scale(1.06) rotate(-3deg)}
+.uc-ph-txt{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 
 /* content */
 .uc-content{padding:48px 46px 48px 42px;display:flex;flex-direction:column;justify-content:center;color:#fff}
@@ -422,6 +425,61 @@ section, .uc-section { min-width:0; }
   .impact-nums{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 </style>
+
+<style>
+/* FINAL LAYOUT FIXES: six team cards in 3 + 3 rows on desktop */
+#team .team-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:24px !important;
+  align-items:stretch;
+}
+#team .tc{min-width:0;width:100%;max-width:100%;height:100%;}
+#team .tc-avatar{
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:1/1 !important;
+  object-fit:cover !important;
+  border-radius:0 !important;
+}
+#team .tc-body{height:auto;min-width:0;overflow-wrap:anywhere;}
+@media(max-width:768px){
+  #team .team-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:18px !important;}
+}
+@media(max-width:480px){
+  #team .team-grid{grid-template-columns:1fr !important;gap:20px !important;}
+}
+
+/* Gallery tiles and enlarged photo viewer */
+#gallery .gal-grid .gi{min-height:220px;cursor:zoom-in;}
+#gallery .gallery-photo{transition:transform .35s ease;}
+#gallery .gi:hover .gallery-photo{transform:scale(1.045);}
+.gallery-lightbox{
+  position:fixed;inset:0;z-index:99999;background:rgba(5,10,20,.94);
+  display:none;align-items:center;justify-content:center;padding:28px;
+}
+.gallery-lightbox.open{display:flex;}
+.gallery-lightbox img{
+  display:block;max-width:min(92vw,1200px);max-height:84vh;
+  width:auto;height:auto;object-fit:contain;border-radius:10px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45);
+}
+.gallery-lightbox .gl-close{
+  position:absolute;top:18px;right:24px;width:44px;height:44px;
+  border:0;border-radius:50%;background:#fff;color:#111;font-size:28px;
+  line-height:1;cursor:pointer;
+}
+.gallery-lightbox .gl-caption{
+  position:absolute;bottom:16px;left:20px;right:20px;text-align:center;
+  color:#fff;font-size:14px;letter-spacing:.04em;
+}
+@media(max-width:600px){
+  .gallery-lightbox{padding:12px;}
+  .gallery-lightbox img{max-width:96vw;max-height:78vh;}
+}
+</style>
+
 </head>
 <body>
 
@@ -777,9 +835,10 @@ const UPCOMING_CAMPAIGN = {
     var poster = document.getElementById('ucPoster');
     function placeholder(){
       var ph = document.createElement('div'); ph.className = 'uc-placeholder';
-      var t = document.createElement('div'); t.className = 'uc-ph-txt';
-      t.textContent = 'Campaign poster will appear here';
-      ph.appendChild(t); poster.insertBefore(ph, poster.firstChild);
+      var logo = document.createElement('img'); logo.className = 'uc-ph-logo'; logo.alt = 'Jindagi Ek Shuruaat';
+      var nav = document.getElementById('navLogo'); if(nav && nav.src) logo.src = nav.src;
+      var t = document.createElement('div'); t.className = 'uc-ph-txt'; t.textContent = 'Campaign Poster';
+      ph.appendChild(logo); ph.appendChild(t); poster.insertBefore(ph, poster.firstChild);
     }
     if(C.image){
       var img = document.createElement('img'); img.className = 'uc-img'; img.alt = C.imageAlt || C.title || 'Campaign poster';
@@ -915,7 +974,7 @@ const UPCOMING_CAMPAIGN = {
         <img
           src="images/members/ashutosh.jpeg"
           alt="Ashutosh Singh Rajpoot - Founder"
-          
+          style="width:100%; height:100%; object-fit:cover; border-radius:inherit;"
         >
       </div>
       <div class="founder-name-bar">
@@ -965,7 +1024,7 @@ const UPCOMING_CAMPAIGN = {
       <img class="tc-avatar"
            src="images/members/ashutosh.jpeg"
            alt="Ashutosh Singh Rajpoot"
-           >
+           style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
       <div class="tc-body">
         <h3>Ashutosh Singh Rajpoot</h3>
         <p>A vision-driven individual who believes change starts with small actions. Leading with purpose, passion, and responsibility.</p>
@@ -977,7 +1036,7 @@ const UPCOMING_CAMPAIGN = {
       <img class="tc-avatar"
            src="images/members/shashank.jpeg"
            alt="Shashank Shukla"
-           >
+           style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
       <div class="tc-body">
         <h3>Shashank Shukla</h3>
         <p>Calm, focused, and always ready to step up. Handles responsibilities with maturity and dedication.</p>
@@ -989,7 +1048,7 @@ const UPCOMING_CAMPAIGN = {
       <img class="tc-avatar"
            src="images/members/abhishek.jpeg"
            alt="Abhishek Singh"
-           >
+           style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
       <div class="tc-body">
         <h3>Abhishek Singh</h3>
         <p>Full of energy and always ready for action. Brings positivity and motivation to every task.</p>
@@ -1001,7 +1060,7 @@ const UPCOMING_CAMPAIGN = {
       <img class="tc-avatar"
            src="images/members/akash.jpeg"
            alt="Akash Jaiswal"
-           >
+           style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
       <div class="tc-body">
         <h3>Akash Jaiswal</h3>
         <p>Creative mindset with a problem-solving attitude. Always comes up with fresh ideas and solutions.</p>
@@ -1013,7 +1072,7 @@ const UPCOMING_CAMPAIGN = {
       <img class="tc-avatar"
            src="images/members/priyanshu.jpeg"
            alt="Priyanshu Jaiswal"
-           >
+           style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
       <div class="tc-body">
         <h3>Priyanshu Jaiswal</h3>
         <p>Disciplined and goal-oriented personality. Believes in consistency over shortcuts.</p>
@@ -1025,7 +1084,7 @@ const UPCOMING_CAMPAIGN = {
       <img class="tc-avatar"
            src="images/members/hariom.jpeg"
            alt="Hariom Jaiswal"
-           >
+           style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
       <div class="tc-body">
         <h3>Hariom Jaiswal</h3>
         <p>Friendly, supportive, and easy to connect with. Creates a positive environment within the team.</p>
@@ -1036,90 +1095,125 @@ const UPCOMING_CAMPAIGN = {
 </section>
   
 <style>
-/* TEAM SECTION — responsive at browser zoom and narrow viewports */
-#team { width:100%; max-width:100%; box-sizing:border-box; }
+/* RESPONSIVE TEAM SECTION */
+#team {
+  width: 100%;
+  box-sizing: border-box;
+}
+
 #team .team-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap:24px;
-  width:100%;
-  max-width:100%;
-  box-sizing:border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
+
 #team .tc {
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  overflow:hidden;
-  box-sizing:border-box;
-}
-#team img.tc-avatar {
-  display:block;
-  width:100%;
-  max-width:100%;
-  height:auto;
-  aspect-ratio:1 / 1;
-  object-fit:cover;
-  box-sizing:border-box;
-  flex:none;
-}
-#team .tc-body { min-width:0; width:100%; box-sizing:border-box; overflow-wrap:anywhere; }
-#team .tc-body h3 { overflow-wrap:anywhere; }
-@media (max-width:520px) {
-  #team .team-grid { grid-template-columns:minmax(0,1fr); gap:20px; }
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
-/* CLICK-TO-OPEN WORK GALLERY */
-.gallery-card-icon{font-size:34px;line-height:1}
-.gi .gi-inner{position:relative;z-index:1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);font-weight:800;font-size:16px;text-align:center;padding:12px}
-.gi .gallery-photo{filter:brightness(.58);transition:transform .35s ease,filter .35s ease}
-.gi:hover .gallery-photo{transform:scale(1.06);filter:brightness(.72)}
+#team .tc-avatar {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  box-sizing: border-box;
+}
 
-.gallery-open-title{display:inline-block;border:0;background:none;padding:0;margin:0 0 14px;font-family:'Lora',serif;font-size:clamp(26px,2.8vw,40px);font-weight:600;line-height:1.2;color:var(--ink);cursor:pointer;text-align:left}
-.gallery-open-title span{font-family:Inter,sans-serif;font-size:.55em;color:var(--orange);vertical-align:middle}
-.gi[role="button"]{cursor:pointer}
-.gi[role="button"]:focus-visible,.gallery-open-title:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-.extra-work-tile{grid-column:auto}
-.work-gallery-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(5,10,20,.94);align-items:center;justify-content:center;padding:22px}
-.work-gallery-overlay.open{display:flex}
-.work-gallery-modal{position:relative;width:min(100%,1000px);max-height:95vh;display:flex;flex-direction:column;align-items:center;gap:12px}
-.work-gallery-modal>img{display:block;max-width:100%;width:auto;height:auto;max-height:68vh;object-fit:contain;border-radius:12px;box-shadow:0 15px 50px rgba(0,0,0,.4)}
-.work-gallery-close{position:absolute;right:0;top:-42px;border:0;background:#fff;color:#111;width:36px;height:36px;border-radius:50%;font-size:27px;cursor:pointer;z-index:2}
-.work-gallery-nav{position:absolute;top:42%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.92);color:#111;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
-.work-gallery-nav.prev{left:8px}.work-gallery-nav.next{right:8px}
-.work-gallery-caption{width:100%;display:flex;justify-content:space-between;color:#fff;font-size:13px;font-weight:600}
-.work-gallery-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:100%}
-.work-gallery-thumbs button{width:64px;height:48px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#273449;cursor:pointer}
-.work-gallery-thumbs button.active{border-color:var(--orange)}
-.work-gallery-thumbs img{width:100%;height:100%;object-fit:cover}
-@media(max-width:900px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:210px}}
-@media(max-width:600px){.gal-grid{grid-template-columns:1fr;grid-auto-rows:230px}.work-gallery-overlay{padding:14px}.work-gallery-modal>img{max-height:62vh}.work-gallery-nav{width:34px;height:34px}.work-gallery-nav.prev{left:2px}.work-gallery-nav.next{right:2px}.work-gallery-thumbs button{width:48px;height:38px}.extra-work-tile{grid-column:auto}}
+#team .tc-body {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+#team .tc-body h3 {
+  overflow-wrap: break-word;
+}
+
+/* TABLET */
+@media screen and (max-width: 768px) {
+  #team .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* MOBILE */
+@media screen and (max-width: 480px) {
+  #team .team-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #team .tc-avatar {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+/* FINAL RESPONSIVE TEAM IMAGE RULES */
+#team .team-grid{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;}
+#team .tc{min-width:0;width:100%;max-width:100%;}
+#team .tc-avatar{display:block !important;width:100% !important;max-width:100% !important;height:auto !important;aspect-ratio:1/1;object-fit:cover;flex:none !important;}
+@media(max-width:768px){#team .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){#team .team-grid{grid-template-columns:1fr;}}
+
+
+/* FINAL LAYOUT FIXES: six team members in two rows; larger gallery tiles */
+#team .team-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:24px !important;
+  align-items:stretch;
+}
+#team .tc{min-width:0 !important;width:100% !important;max-width:none !important;}
+#team .tc-avatar{
+  display:block !important;width:100% !important;height:auto !important;
+  aspect-ratio:1/1 !important;object-fit:cover !important;
+  border-radius:inherit;
+}
+#gallery .gal-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;
+}
+#gallery .gal-grid .gi{min-height:340px !important;height:340px !important;overflow:hidden;position:relative;}
+#gallery .gallery-photo{width:100%;height:100%;object-fit:cover;}
+.gallery-lightbox{z-index:99999;}
+.gallery-lightbox img{max-width:min(92vw,1100px);max-height:86vh;width:auto;height:auto;object-fit:contain;}
+@media(max-width:900px){
+  #team .team-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+  #gallery .gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #gallery .gal-grid .gi{height:290px !important;min-height:290px !important;}
+}
+@media(max-width:560px){
+  #team .team-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:14px !important;}
+  #team .tc-avatar{aspect-ratio:1/1 !important;}
+  #gallery .gal-grid{grid-template-columns:1fr;}
+  #gallery .gal-grid .gi{height:300px !important;min-height:300px !important;}
+}
+
 </style>
   
 <!-- GALLERY -->
 <section id="gallery">
   <div class="sec-label">From the Field</div>
-  <h2 class="gallery-open-title" style="cursor:default">A glimpse of our work</h2>
-  <p class="sec-desc">Choose a campaign to explore real moments from our work. Each campaign can hold up to seven photographs.</p>
+  <h2 class="sec-title">A glimpse of our work</h2>
+  <p class="sec-desc">Real moments from our programs &#8212; the smiles, the milestones, and the quiet transformations that make this work meaningful.</p>
   <div class="gal-grid">
-    <div class="gi" role="button" tabindex="0" onclick="openWorkGallery('food')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkGallery('food')}" aria-label="Open Food Distribution photos" style="background:linear-gradient(135deg,#FEF3E6,#F5A84A28)"><img class="gallery-photo" src="images/food-distribution-1.jpg" alt="Food Distribution" loading="lazy"><div class="gi-inner"><span class="gallery-card-icon">🍲</span><span>Food Distribution</span></div><div class="gi-lbl">Food Distribution · View photos</div></div>
-    <div class="gi" role="button" tabindex="0" onclick="openWorkGallery('plantation')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkGallery('plantation')}" aria-label="Open Plantation Drive photos" style="background:linear-gradient(135deg,#EBF8F1,#52B78828)"><img class="gallery-photo" src="images/plantation-1.jpg" alt="Plantation Drive" loading="lazy"><div class="gi-inner"><span class="gallery-card-icon">🌱</span><span>Plantation Drive</span></div><div class="gi-lbl">Plantation Drive · View photos</div></div>
-    <div class="gi" role="button" tabindex="0" onclick="openWorkGallery('girls')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkGallery('girls')}" aria-label="Open Girls Safety Campaign photos" style="background:linear-gradient(135deg,#F5EDFF,#9B51E028)"><img class="gallery-photo" src="images/girls-safety-1.jpg" alt="Girls Safety Campaign" loading="lazy"><div class="gi-inner"><span class="gallery-card-icon">🛡️</span><span>Girls Safety Campaign</span></div><div class="gi-lbl">Girls Safety · View photos</div></div>
-    <div class="gi" role="button" tabindex="0" onclick="openWorkGallery('clothing')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkGallery('clothing')}" aria-label="Open Clothing Support photos" style="background:linear-gradient(135deg,#EBF4FF,#378ADD28)"><img class="gallery-photo" src="images/clothing-1.jpg" alt="Clothing Support" loading="lazy"><div class="gi-inner"><span class="gallery-card-icon">🧥</span><span>Clothing Support</span></div><div class="gi-lbl">Clothing Support · View photos</div></div>
-    <div class="gi" role="button" tabindex="0" onclick="openWorkGallery('animal')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkGallery('animal')}" aria-label="Open Animal Care photos" style="background:linear-gradient(135deg,#EAF3DE,#63992228)"><img class="gallery-photo" src="images/animal-care-1.jpg" alt="Animal Care" loading="lazy"><div class="gi-inner"><span class="gallery-card-icon">🐾</span><span>Animal Care</span></div><div class="gi-lbl">Animal Care · View photos</div></div>
+    <div class="gi" style="background:linear-gradient(135deg,#FEF3E6,#F5A84A28);"><img class="gallery-photo" src="images/food-distribution.jpg" alt="Food Distribution" loading="lazy" onerror="this.style.display='none';"><div class="gi-inner"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8821A" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span style="font-size:11px;color:rgba(232,130,26,.45);">Food Distribution</span></div><div class="gi-lbl">Food Distribution</div></div>
+    <div class="gi" style="background:linear-gradient(135deg,#EBF8F1,#52B78828);"><img class="gallery-photo" src="images/plantation.jpg" alt="Plantation Drive" loading="lazy" onerror="this.style.display='none';"><div class="gi-inner"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span style="font-size:11px;color:rgba(45,106,79,.45);">Plantation Drive</span></div><div class="gi-lbl">Plantation Drive</div></div>
+    <div class="gi" style="background:linear-gradient(135deg,#F5EDFF,#9B51E028);"><img class="gallery-photo" src="images/girls-safety.jpg" alt="Girls Safety" loading="lazy" onerror="this.style.display='none';"><div class="gi-inner"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9B51E0" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span style="font-size:11px;color:rgba(155,81,224,.45);">Girls Safety</span></div><div class="gi-lbl">Girls Safety Campaign</div></div>
+    <div class="gi" style="background:linear-gradient(135deg,#EBF4FF,#378ADD28);"><img class="gallery-photo" src="images/clothing.jpg" alt="Clothing Support" loading="lazy" onerror="this.style.display='none';"><div class="gi-inner"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2B6CB0" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span style="font-size:11px;color:rgba(43,108,176,.45);">Clothing Support</span></div><div class="gi-lbl">Clothing Support</div></div>
+    <div class="gi" style="background:linear-gradient(135deg,#EAF3DE,#63992228);"><img class="gallery-photo" src="images/animal-care.jpg" alt="Animal Care" loading="lazy" onerror="this.style.display='none';"><div class="gi-inner"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span style="font-size:11px;color:rgba(59,109,17,.45);">Animal Care</span></div><div class="gi-lbl">Animal Care</div></div>
   </div>
-  <p style="margin-top:14px;font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;">Upload campaign photos in the images folder using the filenames listed with this update.</p>
-
-  <div class="work-gallery-overlay" id="workGalleryOverlay" aria-hidden="true" onclick="if(event.target===this)closeWorkGallery()">
-    <div class="work-gallery-modal" role="dialog" aria-modal="true" aria-label="Campaign photo gallery">
-      <button class="work-gallery-close" type="button" onclick="closeWorkGallery()" aria-label="Close gallery">&times;</button>
-      <button class="work-gallery-nav prev" type="button" onclick="changeWorkGallery(-1)" aria-label="Previous photo">&#10094;</button>
-      <img id="workGalleryImage" src="" alt="Campaign photograph">
-      <button class="work-gallery-nav next" type="button" onclick="changeWorkGallery(1)" aria-label="Next photo">&#10095;</button>
-      <div class="work-gallery-caption"><span id="workGalleryCaption"></span><span id="workGalleryCount"></span></div>
-      <div class="work-gallery-thumbs" id="workGalleryThumbs"></div>
-    </div>
-  </div>
+  <p style="margin-top:14px;font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;">Real photos coming soon</p>
 </section>
 
 <!-- DONATE -->
@@ -1297,6 +1391,13 @@ const UPCOMING_CAMPAIGN = {
   </div>
 </section>
 
+
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery photo viewer" onclick="closeGalleryPhoto(event)">
+  <button class="gl-close" type="button" aria-label="Close photo viewer" onclick="closeGalleryPhoto(event)">&times;</button>
+  <img id="galleryLightboxImage" src="" alt="Expanded campaign photograph">
+  <div class="gl-caption" id="galleryLightboxCaption"></div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <div class="ft">
@@ -1332,7 +1433,7 @@ if (heroBg) heroBg.style.backgroundImage = `url("${HERO}")`;
 if (navLogo) navLogo.src = LOGO;
 
 // EMAILJS INIT
-emailjs.init('8deNyWC-4slg-2NtG');
+emailjs.init('tiR6e4_GR2DRbi6hA');
 
 // QR CODE — robust inline generator
 function generateQR(){
@@ -1402,22 +1503,16 @@ document.getElementById('customAmt').addEventListener('input',function(){
 document.getElementById('donateDynBtn').addEventListener('click',function(){
   const amt=selAmt||parseInt(document.getElementById('customAmt').value);
   if(!amt||amt<1){alert('Please select or enter a valid donation amount.');return;}
-  const upiUrl='upi://pay?pa=ashutoshsingh2345@oksbi&pn=Jindagi%20Ek%20Shuruaat&am='+encodeURIComponent(amt)+'&cu=INR&tn=Donation';
-  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if(isMobile){
-    window.location.href=upiUrl;
-  }else{
-    alert('UPI apps such as Google Pay and PhonePe open on a mobile phone, not on a computer. Please scan the UPI QR code on this page using your phone, or open this website on your phone and tap Donate.');
-    const qr=document.getElementById('qrCode');
-    if(qr) qr.scrollIntoView({behavior:'smooth',block:'center'});
-  }
+  window.location.href='upi://pay?pa=ashutoshsingh2345@oksbi&pn=Jindagi%20Ek%20Shuruaat&am='+amt+'&cu=INR&tn=Donation';
 });
 
 // HELPERS
 function setLoad(btn,sid,tid,on){
-  btn.disabled=on;
-  document.getElementById(sid).style.display=on?'block':'none';
-  document.getElementById(tid).textContent=on?'Sending...':(tid==='vbt'?'Submit Application':'Send Message');
+  if(btn) btn.disabled=on;
+  const spinner=document.getElementById(sid);
+  const buttonText=document.getElementById(tid);
+  if(spinner) spinner.style.display=on?'block':'none';
+  if(buttonText) buttonText.textContent=on?'Sending...':(tid==='vbt'?'Submit Application':'Send Message');
 }
 function showMsg(id,type,text){
   const el=document.getElementById(id);el.className='form-msg '+type;el.style.display='block';el.textContent=text;
@@ -1442,8 +1537,9 @@ function doVolunteer(btn){
   if(!fn){showMsg('vmsg','err','Please enter your first name.');return;}
   if(!validate(em,'email')){showMsg('vmsg','err','Please enter a valid email address.');return;}
   if(!validate(ph,'phone')){showMsg('vmsg','err','Please enter a valid 10-digit phone number.');return;}
+  if(typeof emailjs==='undefined'){showMsg('vmsg','err','Email service is unavailable. Please try again later.');return;}
   setLoad(btn,'vsp','vbt',true);
-  emailjs.send('service_xnsoafp','template_ulewk9a',{
+  emailjs.send('service_ytjkwyk','template_qf3069h',{
     name:fullName,
     email:em,
     phone:ph,
@@ -1469,8 +1565,9 @@ function doContact(btn){
   if(!n){showMsg('cmsg','err','Please enter your name.');return;}
   if(!validate(e,'email')){showMsg('cmsg','err','Please enter a valid email address.');return;}
   if(!m){showMsg('cmsg','err','Please enter your message.');return;}
+  if(typeof emailjs==='undefined'){showMsg('cmsg','err','Email service is unavailable. Please try again later.');return;}
   setLoad(btn,'csp','cbt',true);
-  emailjs.send('service_xnsoafp','template_ulewk9a',{
+  emailjs.send('service_ytjkwyk','template_pn6jgeo',{
     name:n,
     email:e,
     phone:p||'Not provided',
@@ -1485,6 +1582,32 @@ function doContact(btn){
     showMsg('cmsg','err','Could not send. Please email us directly at jindagiekshuruaat@gmail.com');
   });
 }
+
+
+// GALLERY PHOTO ENLARGEMENT
+function openGalleryPhoto(tile){
+  const photo=tile.querySelector('.gallery-photo');
+  if(!photo || !photo.getAttribute('src')) return;
+  const viewer=document.getElementById('galleryLightbox');
+  const big=document.getElementById('galleryLightboxImage');
+  const caption=document.getElementById('galleryLightboxCaption');
+  big.src=photo.src;
+  big.alt=photo.alt || 'Jindagi Ek Shuruaat campaign photo';
+  caption.textContent=tile.querySelector('.gi-lbl')?.textContent || photo.alt || '';
+  viewer.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeGalleryPhoto(event){
+  if(event && event.target && event.target.id==='galleryLightboxImage') return;
+  const viewer=document.getElementById('galleryLightbox');
+  if(viewer){viewer.classList.remove('open');document.body.style.overflow='';}
+}
+document.querySelectorAll('#gallery .gi').forEach(tile=>{
+  tile.addEventListener('click',()=>openGalleryPhoto(tile));
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape') closeGalleryPhoto();
+});
 
 // MODALS
 function openModal(id){document.getElementById('modal-'+id).classList.add('open');document.body.style.overflow='hidden';}
@@ -1501,42 +1624,6 @@ window.addEventListener('scroll', function(){
   const btn = document.querySelector('.scroll-top');
   if (btn) btn.classList.toggle('show', window.scrollY > 400);
 });
-
-// CAMPAIGN GALLERIES: upload up to 7 photos for each category in /images.
-const workGalleryGroups = {
-  food:{title:'Food Distribution',files:Array.from({length:7},(_,i)=>`images/food-distribution-${i+1}.jpg`)},
-  plantation:{title:'Plantation Drive',files:Array.from({length:7},(_,i)=>`images/plantation-${i+1}.jpg`)},
-  girls:{title:'Girls Safety Campaign',files:Array.from({length:7},(_,i)=>`images/girls-safety-${i+1}.jpg`)},
-  clothing:{title:'Clothing Support',files:Array.from({length:7},(_,i)=>`images/clothing-${i+1}.jpg`)},
-  animal:{title:'Animal Care',files:Array.from({length:7},(_,i)=>`images/animal-care-${i+1}.jpg`)}
-};
-let activeWorkGroup='food', workGalleryIndex=0, workGalleryFiles=[];
-function renderWorkGallery(){
-  const group=workGalleryGroups[activeWorkGroup], file=workGalleryFiles[workGalleryIndex];
-  const img=document.getElementById('workGalleryImage');
-  img.src=file; img.alt=group.title+' photo '+(workGalleryIndex+1);
-  img.onerror=function(){this.alt='Upload '+file.split('/').pop()+' to the images folder';};
-  document.getElementById('workGalleryCaption').textContent=group.title;
-  document.getElementById('workGalleryCount').textContent=(workGalleryIndex+1)+' / '+workGalleryFiles.length;
-  document.querySelectorAll('.work-gallery-thumbs button').forEach((b,i)=>b.classList.toggle('active',i===workGalleryIndex));
-}
-function openWorkGallery(key){
-  activeWorkGroup=key; workGalleryIndex=0;
-  const group=workGalleryGroups[key]; if(!group)return;
-  workGalleryFiles=group.files;
-  const thumbs=document.getElementById('workGalleryThumbs'); thumbs.innerHTML='';
-  workGalleryFiles.forEach((file,i)=>{
-    const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Show '+group.title+' photo '+(i+1));
-    b.onclick=()=>{workGalleryIndex=i;renderWorkGallery();};
-    const im=document.createElement('img'); im.src=file; im.alt=''; im.onerror=function(){this.style.opacity='.15';};
-    b.appendChild(im); thumbs.appendChild(b);
-  });
-  renderWorkGallery();
-  const overlay=document.getElementById('workGalleryOverlay'); overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
-}
-function closeWorkGallery(){const overlay=document.getElementById('workGalleryOverlay');overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-function changeWorkGallery(step){if(!workGalleryFiles.length)return;workGalleryIndex=(workGalleryIndex+step+workGalleryFiles.length)%workGalleryFiles.length;renderWorkGallery();}
-document.addEventListener('keydown',function(e){const overlay=document.getElementById('workGalleryOverlay');if(!overlay||!overlay.classList.contains('open'))return;if(e.key==='Escape')closeWorkGallery();if(e.key==='ArrowRight')changeWorkGallery(1);if(e.key==='ArrowLeft')changeWorkGallery(-1);});
 </script>
 </body>
 </html>
